@@ -4,8 +4,10 @@
     background-color: blue;
     flex-wrap: wrap;
     flex-direction: row;
-    width: 220px;
-    justify-content: equal;
+    width: 800px;
+    align-items: stretch;
+
+
 
 
 
