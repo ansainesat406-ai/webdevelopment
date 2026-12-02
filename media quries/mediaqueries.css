@@ -9,29 +9,33 @@ body {
 .container {
     min-height: 100vh;
     width: 100%;
+    overflow: hidden;
 
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(3, 1fr);
 
-    background-color: rgb(5, 124, 243);
+    background-color: rgb(188, 132, 184);
     padding: 15px;
     gap: 10px;
 }
 
 .container div {
-    width: 400px;
-    height: 310px;
-    background-color: #f1f1f1;
-    padding: 10px;
-    text-align: center;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/3;
+    background-color: #f2e6f0;
+    padding: 0px;
     min-width: 0;
+    text-align: center;
+    overflow: hidden;
 }
 
 .container img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     display: block;
 }
 
