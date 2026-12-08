@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Alphabet Learning Game</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #fff4df;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #ff7043;
+        }
+
+        .alphabet-container {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+            max-width: 650px;
+            margin: 30px auto;
+        }
+
+        .letter {
+            background: #6c63ff;
+            color: white;
+            border: none;
+            padding: 18px;
+            font-size: 25px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .letter:hover {
+            background: #ff7043;
+            transform: scale(1.1);
+        }
+
+        .result {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            max-width: 350px;
+            margin: auto;
+            box-shadow: 0 4px 12px #ccc;
+            display: none;
+        }
+
+        .result img {
+            width: 200px;
+            height: 180px;
+            object-fit: contain;
+        }
+
+        .result h2 {
+            color: #ff7043;
+            font-size: 35px;
+        }
+
+        .speak-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        @media(max-width: 500px) {
+            .alphabet-container {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🌈 Alphabet Learning Game 🌈</h1>
+    <p>Click on any alphabet to learn a word!</p>
+
+    <div class="alphabet-container" id="alphabet"></div>
+
+    <div class="result" id="result">
+        <h2 id="letter"></h2>
+
+        <img id="picture" src="" alt="Animal or object">
+
+        <h2 id="word"></h2>
+
+        <button class="speak-btn" onclick="speakWord()">
+            🔊 Hear Word
+        </button>
+    </div>
+
+    <script>
+
+        // Alphabet and matching objects
+
+        const data = {
+            A: ["Apple", "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400"],
+            B: ["Ball", "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=400"],
+            C: ["Cat", "https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=400"],
+            D: ["Dog", "https://images.unsplash.com/photo-1552053831-71594a27632d?w=400"],
+            E: ["Elephant", "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?w=400"],
+            F: ["Fish", "https://images.unsplash.com/photo-1524704654690-b56c05c78a00?w=400"],
+            G: ["Grapes", "https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=400"],
+            H: ["Horse", "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=400"],
+            I: ["Ice Cream", "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400"],
+            J: ["Jellyfish", "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=400"],
+            K: ["Kangaroo", "https://images.unsplash.com/photo-1527142879-95b9e1b4e8f3?w=400"],
+            L: ["Lion", "https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=400"],
+            M: ["Monkey", "https://images.unsplash.com/photo-1540573133985-87b6da6d54a9?w=400"],
+            N: ["Nest", "https://images.unsplash.com/photo-1452570053594-1b985d6ea890?w=400"],
+            O: ["Owl", "https://images.unsplash.com/photo-1472396961693-142e6e269027?w=400"],
+            P: ["Penguin", "https://images.unsplash.com/photo-1551986782-d0169b3f8fa7?w=400"],
+            Q: ["Queen", "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400"],
+            R: ["Rabbit", "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=400"],
+            S: ["Sunflower", "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=400"],
+            T: ["Tiger", "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=400"],
+            U: ["Umbrella", "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=400"],
+            V: ["Van", "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=400"],
+            W: ["Watermelon", "https://images.unsplash.com/photo-1563114773-84221bd62daa?w=400"],
+            X: ["Xylophone", "https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=400"],
+            Y: ["Yacht", "https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=400"],
+            Z: ["Zebra", "https://images.unsplash.com/photo-1501706362039-c06b2d715385?w=400"]
+        };
+
+        const container = document.getElementById("alphabet");
+
+        // Create alphabet buttons
+
+        for (let letter in data) {
+
+            let button = document.createElement("button");
+
+            button.innerText = letter;
+            button.className = "letter";
+
+            button.onclick = function () {
+                showWord(letter);
+            };
+
+            container.appendChild(button);
+        }
+
+        // Display matching word and image
+
+        function showWord(letter) {
+
+            let word = data[letter][0];
+            let image = data[letter][1];
+
+            document.getElementById("letter").innerText =
+                letter + " for " + word;
+
+            document.getElementById("word").innerText = word;
+
+            document.getElementById("picture").src = image;
+
+            document.getElementById("result").style.display = "block";
+        }
+
+        // Speak the selected word
+
+        function speakWord() {
+
+            let word = document.getElementById("word").innerText;
+
+            let speech = new SpeechSynthesisUtterance(word);
+
+            speech.lang = "en-US";
+
+            window.speechSynthesis.speak(speech);
+        }
+
+    </script>
+
+</body>
+
+</html>
